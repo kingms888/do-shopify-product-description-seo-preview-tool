@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Shopify Product Description & SEO Preview Tool · Etsy & Amazon sellers</title>
+  <meta name="description" content="Live mobile+desktop preview, real‑time SEO score, keyword density & readability grade for Shopify, Etsy & Amazon product listings. No sign‑up, instant audit.">
+  <meta name="keywords" content="shopify seo preview, etsy listing seo checker, amazon product title generator, csv to shopify import, json to csv converter, etsy sellers, amazon sellers, shopify sellers, csv/json tools, developer tools">
+  <meta name="author" content="PreviewTool (demo)">
+  <meta property="og:title" content="Shopify Product Description & SEO Preview Tool">
+  <meta property="og:description" content="Live mobile+desktop preview, real‑time SEO score, keyword density & readability for product listings.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: #f5f7fb;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 1280px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
+      padding: 24px 20px 32px;
+      margin: 8px 0 24px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .subhead {
+      color: #475569;
+      margin-bottom: 24px;
+      font-size: 1rem;
+      border-left: 4px solid #3b82f6;
+      padding-left: 14px;
+      background: #f0f4ff;
+      border-radius: 0 12px 12px 0;
+      line-height: 1.4;
+    }
+    .input-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 20px;
+      background: #f8fafc;
+      padding: 20px 18px;
+      border-radius: 24px;
+      margin-bottom: 28px;
+      border: 1px solid #e2e8f0;
+    }
+    .input-group {
+      flex: 1 1 180px;
+      min-width: 140px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .input-group input, .input-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      background: white;
+      transition: 0.2s;
+    }
+    .input-group input:focus, .input-group textarea:focus {
+      border-color: #3b82f6;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+    .input-group textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #1e293b;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary:hover {
+      background: #0f172a;
+      transform: scale(0.98);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #94a3b8;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .preview-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 20px 0 24px;
+    }
+    @media (max-width: 700px) {
+      .preview-panels {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+    .device-frame {
+      background: white;
+      border-radius: 28px;
+      padding: 16px 14px 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      border: 1px solid #e9edf2;
+    }
+    .device-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      color: #64748b;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .mobile-preview {
+      max-width: 340px;
+      margin: 0 auto;
+      background: #fcfcfd;
+      border-radius: 24px;
+      padding: 16px 14px;
+      border: 1px solid #e2e8f0;
+    }
+    .desktop-preview {
+      background: #fcfcfd;
+      border-radius: 20px;
+      padding: 18px 20px;
+      border: 1px solid #e2e8f0;
+      min-height: 200px;
+    }
+    .preview-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .preview-description {
+      font-size: 0.95rem;
+      color: #1e293b;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .preview-tags {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag-badge {
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .seo-dashboard {
+      background: #f1f5f9;
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin: 12px 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      border: 1px solid #e2e8f0;
+    }
+    .metric {
+      flex: 1 0 140px;
+    }
+    .metric-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+    }
+    .metric-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .metric-value small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #475569;
+    }
+    .keyword-density {
+      background: white;
+      padding: 12px 16px;
+      border-radius: 20px;
+      border: 1px solid #e2e8f0;
+      margin: 16px 0 8px;
+    }
+    .density-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 6px;
+    }
+    .density-item {
+      background: #f1f5f9;
+      padding: 2px 12px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+    }
+    .ad-placeholder {
+      background: #fafafa;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin: 20px 0 10px;
+      border: 1px dashed #cbd5e1;
+      color: #64748b;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .affiliate-resources {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin: 20px 0 10px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .affiliate-resources span {
+      font-weight: 600;
+    }
+    .affiliate-link {
+      color: #2563eb;
+      text-decoration: underline;
+      margin: 0 8px;
+    }
+    .privacy-note {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 24px;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 18px;
+    }
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
+    }
+    .readability-grade {
+      background: #dbeafe;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+    .seo-score-badge {
+      background: #1e293b;
+      color: white;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+    .inline-flex {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🔍 Shopify SEO Preview <span style="font-size: 1rem; font-weight: 400; background: #eef2ff; padding: 0 12px; border-radius: 40px;">+ Etsy / Amazon</span></h1>
+    <div class="subhead">Live mobile + desktop preview · real‑time SEO score · keyword density · readability grade</div>
+  </header>
+
+  <!-- INPUT SECTION -->
+  <section class="input-grid" aria-label="product input">
+    <div class="input-group" style="flex:2; min-width:200px;">
+      <label for="productUrl">Product URL (optional)</label>
+      <input type="url" id="productUrl" placeholder="https://yourstore.com/product" value="">
+    </div>
+    <div class="input-group">
+      <label for="titleInput">Title *</label>
+      <input type="text" id="titleInput" placeholder="e.g. Organic Cotton Tote" value="Handmade Wool Beanie – Premium Winter Hat">
+    </div>
+    <div class="input-group" style="flex:2;">
+      <label for="descInput">Description *</label>
+      <textarea id="descInput" rows="2" placeholder="Product description…">This cozy wool beanie is handcrafted by artisans in Nepal. Perfect for cold weather, unisex design, one size fits most. Ethically sourced wool, natural dyes.</textarea>
+    </div>
+    <div class="input-group">
+      <label for="tagsInput">Tags (comma separated)</label>
+      <input type="text" id="tagsInput" placeholder="beanie, wool, winter, handmade" value="beanie, wool, winter, handmade, artisan">
+    </div>
+    <div class="flex-row" style="width:100%; justify-content: flex-end;">
+      <button class="btn-primary" id="updatePreviewBtn">⟳ Update preview & SEO</button>
+      <button class="btn-outline" id="sampleBtn">📋 Load sample</button>
+    </div>
+  </section>
+
+  <!-- PREVIEW PANELS -->
+  <div class="preview-panels">
+    <div class="device-frame">
+      <div class="device-header"><span>📱 Mobile preview</span><span style="opacity:0.6;">375×667</span></div>
+      <div class="mobile-preview" id="mobilePreview">
+        <div class="preview-title" id="mobileTitle">Handmade Wool Beanie – Premium Winter Hat</div>
+        <div class="preview-description" id="mobileDesc">This cozy wool beanie is handcrafted by artisans in Nepal. Perfect for cold weather, unisex design, one size fits most. Ethically sourced wool, natural dyes.</div>
+        <div class="preview-tags" id="mobileTags"><span class="tag-badge">beanie</span><span class="tag-badge">wool</span><span class="tag-badge">winter</span><span class="tag-badge">handmade</span><span class="tag-badge">artisan</span></div>
+      </div>
+    </div>
+    <div class="device-frame">
+      <div class="device-header"><span>🖥️ Desktop preview</span><span style="opacity:0.6;">full width</span></div>
+      <div class="desktop-preview" id="desktopPreview">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><span style="background:#e9eef3; padding:2px 12px; border-radius:30px; font-size:0.7rem;">Shopify</span><span style="color:#3b82f6; font-size:0.8rem;">yourstore.com/products/...</span></div>
+        <div class="preview-title" id="desktopTitle">Handmade Wool Beanie – Premium Winter Hat</div>
+        <div class="preview-description" id="desktopDesc">This cozy wool beanie is handcrafted by artisans in Nepal. Perfect for cold weather, unisex design, one size fits most. Ethically sourced wool, natural dyes.</div>
+        <div class="preview-tags" id="desktopTags"><span class="tag-badge">beanie</span><span class="tag-badge">wool</span><span class="tag-badge">winter</span><span class="tag-badge">handmade</span><span class="tag-badge">artisan</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO DASHBOARD -->
+  <section class="seo-dashboard" id="seoDashboard" aria-label="SEO metrics">
+    <div class="metric"><div class="metric-label">SEO Score</div><div class="metric-value" id="seoScoreDisplay">86<small>/100</small></div></div>
+    <div class="metric"><div class="metric-label">Readability</div><div class="metric-value"><span id="readabilityGrade" class="readability-grade">B (fair)</span></div></div>
+    <div class="metric"><div class="metric-label">Word count</div><div class="metric-value" id="wordCountDisplay">32</div></div>
+    <div class="metric"><div class="metric-label">Keyword density (top)</div><div class="metric-value" id="topKeywordDensity">wool 8%</div></div>
+  </section>
+
+  <!-- KEYWORD DENSITY DETAIL -->
+  <div class="keyword-density" id="keywordDensityBox">
+    <div style="font-weight:600; margin-bottom:4px;">🔎 Keyword density (all words ≥2 chars)</div>
+    <div class="density-list" id="densityList">
+      <span class="density-item">wool (8%)</span>
+      <span class="density-item">beanie (6%)</span>
+      <span class="density-item">handmade (5%)</span>
+      <span class="density-item">winter (5%)</span>
+    </div>
+  </div>
+
+  <!-- AD PLACEHOLDER (visible) -->
+  <div class="ad-placeholder">
+    📢 <strong>Ad:</strong> Optimize your listings with <a href="#" style="color:#2563eb;">Shopify SEO Booster</a> – 14‑day free trial (affiliate)
+  </div>
+
+  <!-- AFFILIATE / RESOURCES -->
+  <div class="affiliate-resources">
+    <span>🛠️ Resources for sellers</span>
+    <span>
+      <a href="#" class="affiliate-link">CSV to Shopify import</a>
+      <a href="#" class="affiliate-link">JSON to CSV converter</a>
+      <a href="#" class="affiliate-link">Etsy listing checker</a>
+    </span>
+  </div>
+
+  <!-- PRIVACY NOTE & METRICS -->
+  <div class="privacy-note">
+    <div class="footer-meta">
+      <span>🔒 Events may be counted anonymously for product improvement.</span>
+      <span>⚙️ <button id="simulateMetric" style="background:none; border:none; color:#3b82f6; text-decoration:underline; cursor:pointer;">simulate reportEvent</button></span>
+    </div>
+    <div style="margin-top:8px; opacity:0.7;">No credentials collected · no hidden tracking · no scraping</div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- DOM refs -----
+    const titleInput = document.getElementById('titleInput');
+    const descInput = document.getElementById('descInput');
+    const tagsInput = document.getElementById('tagsInput');
+    const productUrlInput = document.getElementById('productUrl');
+    const updateBtn = document.getElementById('updatePreviewBtn');
+    const sampleBtn = document.getElementById('sampleBtn');
+
+    const mobileTitle = document.getElementById('mobileTitle');
+    const mobileDesc = document.getElementById('mobileDesc');
+    const mobileTags = document.getElementById('mobileTags');
+    const desktopTitle = document.getElementById('desktopTitle');
+    const desktopDesc = document.getElementById('desktopDesc');
+    const desktopTags = document.getElementById('desktopTags');
+
+    const seoScoreDisplay = document.getElementById('seoScoreDisplay');
+    const readabilityGrade = document.getElementById('readabilityGrade');
+    const wordCountDisplay = document.getElementById('wordCountDisplay');
+    const topKeywordDensity = document.getElementById('topKeywordDensity');
+    const densityList = document.getElementById('densityList');
+
+    // ----- helper: sanitize & compute -----
+    function getWords(text) {
+      return text.toLowerCase().match(/\b[a-z]{2,}\b/g) || [];
+    }
+
+    function computeSEO(title, description, tags) {
+      const fullText = `${title} ${description} ${tags}`;
+      const words = getWords(fullText);
+      const wordCount = words.length;
+
+      // readability (Flesch-Kincaid simplified)
+      const sentences = fullText.split(/[.!?]+/).filter(s => s.trim().length > 0).length || 1;
+      const syllables = words.reduce((acc, w) => acc + Math.max(1, Math.floor(w.length / 3) + 1), 0);
+      const score = 206.835 - 1.015 * (wordCount / sentences) - 84.6 * (syllables / wordCount);
+      let grade = 'A (very easy)';
+      let readabilityVal = 90;
+      if (score < 50) { grade = 'D (difficult)'; readabilityVal = 40; }
+      else if (score < 60) { grade = 'C (plain)'; readabilityVal = 55; }
+      else if (score < 70) { grade = 'B (fair)'; readabilityVal = 70; }
+      else if (score < 80) { grade = 'A (easy)'; readabilityVal = 85; }
+      else { grade = 'A (very easy)'; readabilityVal = 95; }
+
+      // keyword density map
+      const freq = {};
+      words.forEach(w => { freq[w] = (freq[w] || 0) + 1; });
+      const sorted = Object.entries(freq).sort((a,b) => b[1] - a[1]);
+      const densityPercent = (wordCount > 0) ? sorted.map(([k, v]) => [k, ((v / wordCount) * 100).toFixed(1) + '%']) : [];
+
+      // SEO score (0-100) based on length, keyword usage, readability
+      let scoreVal = 40;
+      if (title.length > 10 && title.length < 120) scoreVal += 15;
+      else scoreVal += 5;
+      if (description.length > 50) scoreVal += 15;
+      else if (description.length > 20) scoreVal += 8;
+      if (tags.split(',').filter(t => t.trim().length > 0).length >= 3) scoreVal += 10;
+      if (wordCount >= 20) scoreVal += 10;
+      if (wordCount >= 40) scoreVal += 5;
+      // readability bonus
+      if (readabilityVal > 70) scoreVal += 10;
+      else if (readabilityVal > 50) scoreVal += 5;
+      // keyword richness: at least 3 words with >5% density? 
+      if (densityPercent.length >= 3) scoreVal += 5;
+      const finalScore = Math.min(100, Math.max(10, Math.round(scoreVal)));
+
+      return {
+        wordCount,
+        readabilityGrade: grade,
+        readabilityRaw: score,
+        density: densityPercent.slice(0, 8),
+        seoScore: finalScore,
+        topDensity: densityPercent.length > 0 ? densityPercent[0][0] + ' ' + densityPercent[0][1] : '—'
+      };
+    }
+
+    function renderPreview(title, description, tags) {
+      const tagArray = tags.split(',').map(t => t.trim()).filter(t => t.length > 0);
+      const tagHTML = tagArray.map(t => `<span class="tag-badge">${escapeHTML(t)}</span>`).join('');
+
+      mobileTitle.textContent = title || 'Untitled product';
+      mobileDesc.textContent = description || 'No description';
+      mobileTags.innerHTML = tagHTML || '<span class="tag-badge">no tags</span>';
+
+      desktopTitle.textContent = title || 'Untitled product';
+      desktopDesc.textContent = description || 'No description';
+      desktopTags.innerHTML = tagHTML || '<span class="tag-badge">no tags</span>';
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"]/g, function(m) {
+        if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; if (m === '"') return '&quot;';
+        return m;
+      });
+    }
+
+    function updateAll() {
+      const title = titleInput.value.trim() || 'Untitled product';
+      const description = descInput.value.trim() || 'No description';
+      const tags = tagsInput.value.trim() || 'general';
+
+      renderPreview(title, description, tags);
+
+      // SEO analysis
+      const seo = computeSEO(title, description, tags);
+      seoScoreDisplay.innerHTML = `${seo.seoScore}<small>/100</small>`;
+      readabilityGrade.textContent = seo.readabilityGrade;
+      wordCountDisplay.textContent = seo.wordCount;
+      topKeywordDensity.textContent = seo.topDensity || '—';
+
+      // density list
+      if (seo.density.length > 0) {
+        densityList.innerHTML = seo.density.map(([word, perc]) => 
+          `<span class="density-item">${escapeHTML(word)} (${perc})</span>`
+        ).join('');
+      } else {
+        densityList.innerHTML = '<span class="density-item">(add more text)</span>';
+      }
+
+      // report event (anonymized)
+      reportEvent('seo_preview_updated', { seoScore: seo.seoScore, wordCount: seo.wordCount });
+    }
+
+    // sample data
+    function loadSample() {
+      titleInput.value = 'Handmade Wool Beanie – Premium Winter Hat';
+      descInput.value = 'This cozy wool beanie is handcrafted by artisans in Nepal. Perfect for cold weather, unisex design, one size fits most. Ethically sourced wool, natural dyes.';
+      tagsInput.value = 'beanie, wool, winter, handmade, artisan';
+      productUrlInput.value = 'https://example.com/shop/wool-beanie';
+      updateAll();
+    }
+
+    // ----- reportEvent (privacy-safe) -----
+    function reportEvent(name, payload = {}) {
+      if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 5) {
+        try {
+          const body = JSON.stringify({ event: name, timestamp: Date.now(), payload });
+          fetch(window.ORGANISM_METRICS_ENDPOINT, { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(() => {});
+        } catch (e) { /* silent */ }
+      } else {
+        // dev: show in console if endpoint not set
+        console.log('[reportEvent]', name, payload);
+      }
+    }
+    window.reportEvent = reportEvent; // expose
+
+    // simulate metric button
+    document.getElementById('simulateMetric').addEventListener('click', function() {
+      reportEvent('manual_test_click', { source: 'simulate_button' });
+      alert('✅ reportEvent simulated (check console / endpoint if configured).');
+    });
+
+    // ----- event listeners -----
+    updateBtn.addEventListener('click', updateAll);
+    sampleBtn.addEventListener('click', loadSample);
+
+    // auto-update on any input? we use button for clarity, but we also bind for convenience
+    [titleInput, descInput, tagsInput].forEach(el => el.addEventListener('input', function() {
+      // auto update after 400ms debounce (optional)
+      clearTimeout(window._debounceTimer);
+      window._debounceTimer = setTimeout(updateAll, 400);
+    }));
+
+    // initial render
+    updateAll();
+
+    // set endpoint example (not configured by default)
+    // window.ORGANISM_METRICS_ENDPOINT = 'https://your-metrics.example.com/collect'; // (uncomment to activate)
+    // for demo we leave undefined — events will only log to console
+
+    // extra: product URL is just for display, not used in preview
+  })();
+</script>
+<!-- small note: no hidden tracking, no credentials -->
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
